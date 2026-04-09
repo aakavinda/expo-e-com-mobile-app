@@ -5,6 +5,7 @@
     "dotenv": "^17.3.1",
     "expo-e-com": "file:..",
     "express": "^5.2.1",
+    "inngest": "^4.1.2",
     "mongoose": "^9.4.1"
   },
   "name": "backend",
