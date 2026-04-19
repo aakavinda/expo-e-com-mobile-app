@@ -2,10 +2,11 @@
   "dependencies": {
     "@clerk/express": "^2.1.5",
     "cloudinary": "^2.9.0",
-    "dotenv": "^17.3.1",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
     "expo-e-com": "file:..",
     "express": "^5.2.1",
-    "inngest": "^4.1.2",
+    "inngest": "^4.2.4",
     "mongoose": "^9.4.1",
     "svix": "^1.90.0"
   },

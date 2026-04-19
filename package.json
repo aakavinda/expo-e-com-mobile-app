@@ -20,6 +20,8 @@
   "homepage": "https://github.com/aakavinda/expo-e-com-mobile-app#readme",
   "description": "",
   "dependencies": {
+    "@clerk/express": "^2.1.5",
+    "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "inngest": "^4.2.4",
