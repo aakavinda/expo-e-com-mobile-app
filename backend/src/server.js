@@ -15,8 +15,7 @@ const app = express();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// app.use("/api/inngest", express.json(), serve({ client: inngest, functions, streaming: "allow" }));
-// app.use("/api/inngest", serve({ client: inngest, functions, streaming: "allow" }));
+
 app.use("/api/inngest", serve({ client: inngest, functions }));
 
 
