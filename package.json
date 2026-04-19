@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "main": "server.js",
   "scripts": {
-    "build":"npm install --prefix backend && npm install --prefix admin && npm run build --prefix admin",
-    "start":"npm run start --prefix backend"
+    "build": "npm install --prefix backend && npm install --prefix admin && npm run build --prefix admin",
+    "start": "npm run start --prefix backend"
   },
   "repository": {
     "type": "git",
@@ -18,5 +18,12 @@
     "url": "https://github.com/aakavinda/expo-e-com-mobile-app/issues"
   },
   "homepage": "https://github.com/aakavinda/expo-e-com-mobile-app#readme",
-  "description": ""
+  "description": "",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "inngest": "^4.2.4",
+    "mongodb": "^7.1.1",
+    "svix": "^1.90.0"
+  }
 }
