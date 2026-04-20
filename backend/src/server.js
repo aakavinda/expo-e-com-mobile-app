@@ -24,7 +24,9 @@ app.use(
     functions,
     signingKey: ENV.INNGEST_SIGNING_KEY,
   })
+  
 );
+console.log("SIGNING KEY:", ENV.INNGEST_SIGNING_KEY);
 
 
 app.post(
