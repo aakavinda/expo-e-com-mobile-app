@@ -84,6 +84,7 @@ app.post(
   }
 );
 
+app.use(express.json());
 app.use(
   "/api/inngest",
   express.raw({ type: "application/json" }),
@@ -94,7 +95,6 @@ app.use(
   })
   
 );
-app.use(express.json());
 app.use(clerkMiddleware());
 
 // app.use("/api/inngest", serve({ client: inngest, functions }));
