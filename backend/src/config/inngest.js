@@ -3,15 +3,12 @@ import {connectDB} from "./db.js";
 import {User} from "../models/user.model.js";
 
 // export const inngest = new Inngest({ id: "ecommerce-app" });
-export const inngest = new Inngest({
-  id: "ecommerce-app",
-  eventKey: process.env.INNGEST_EVENT_KEY,
-});
+export const inngest = new Inngest({id: "ecommerce-app"});
 
 export const syncUser = inngest.createFunction(
   // ✅ ARGUMENT 1: Configuration (ID and Event in ONE object)
-  { id: "sync-user", event: "clerk/user.created" }, 
-  
+  // { id: "sync-user", event: "clerk/user.created" }, 
+  { id: "sync-user", triggers: [{ event: "clerk/user.created" }] },
   // ✅ ARGUMENT 2: The Handler Function
   async ({ event }) => {
     try {
@@ -53,7 +50,8 @@ export const syncUser = inngest.createFunction(
 
 export const deleteUserFromDB = inngest.createFunction(
   // ✅ ARGUMENT 1: Configuration (ID and Event in ONE object)
-  { id: "delete-user-from-db", event: "clerk/user.deleted" },
+  // { id: "delete-user-from-db", event: "clerk/user.deleted" },
+  { id: "delete-user-from-db", triggers: [{ event: "clerk/user.deleted" }] },
   
   // ✅ ARGUMENT 2: The Handler Function
   async ({ event }) => {
