@@ -77,8 +77,16 @@ app.post(
 );
 
 
-app.use("/api/inngest", serve({ client: inngest, functions }));
 // app.use("/api/inngest", serve({ client: inngest, functions }));
+// app.use("/api/inngest", serve({ client: inngest, functions }));
+app.use(
+  "/api/inngest",
+  serve({
+    client: inngest,
+    functions,
+    signingKey: process.env.INNGEST_SIGNING_KEY,
+  })
+);
 
 app.use(express.json());
 app.use(clerkMiddleware());
