@@ -16,7 +16,15 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 
-
+app.use(
+  "/api/inngest",
+  express.raw({ type: "application/json" }),
+  serve({
+    client: inngest,
+    functions,
+    signingKey: process.env.INNGEST_SIGNING_KEY,
+  })
+);
 
 
 app.post(
@@ -79,14 +87,14 @@ app.post(
 
 // app.use("/api/inngest", serve({ client: inngest, functions }));
 // app.use("/api/inngest", serve({ client: inngest, functions }));
-app.use(
-  "/api/inngest",
-  serve({
-    client: inngest,
-    functions,
-    signingKey: ENV.INNGEST_SIGNING_KEY,
-  })
-);
+// app.use(
+//   "/api/inngest",
+//   serve({
+//     client: inngest,
+//     functions,
+//     signingKey: ENV.INNGEST_SIGNING_KEY,
+//   })
+// );
 
 app.use(express.json());
 app.use(clerkMiddleware());
