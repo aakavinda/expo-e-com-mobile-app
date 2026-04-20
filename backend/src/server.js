@@ -15,6 +15,8 @@ const app = express();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+app.use(express.json());
+app.use(clerkMiddleware());
 
 app.use(
   "/api/inngest",
@@ -98,8 +100,6 @@ app.post(
 //   })
 // );
 
-app.use(express.json());
-app.use(clerkMiddleware());
 
 app.get("/api/health", (req, res) => {
   res.status(200).json({ status: "OK" });
