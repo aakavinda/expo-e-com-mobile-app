@@ -16,7 +16,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 
-app.use("/api/inngest", serve({ client: inngest, functions }));
+
 
 
 app.post(
@@ -29,7 +29,7 @@ app.post(
       console.error("Missing CLERK_WEBHOOK_SECRET");
       return res.status(400).send("Secret missing");
     }
-
+    
     // 1. Get the headers from Clerk
     const svix_id = req.headers["svix-id"];
     const svix_timestamp = req.headers["svix-timestamp"];
@@ -77,6 +77,7 @@ app.post(
 );
 
 
+app.use("/api/inngest", serve({ client: inngest, functions }));
 // app.use("/api/inngest", serve({ client: inngest, functions }));
 
 app.use(express.json());

@@ -2,7 +2,11 @@ import {Inngest} from "inngest";
 import {connectDB} from "./db.js";
 import {User} from "../models/user.model.js";
 
-export const inngest = new Inngest({ id: "ecommerce-app" });
+// export const inngest = new Inngest({ id: "ecommerce-app" });
+export const inngest = new Inngest({
+  id: "ecommerce-app",
+  eventKey: process.env.INNGEST_EVENT_KEY,
+});
 
 export const syncUser = inngest.createFunction(
   // ✅ ARGUMENT 1: Configuration (ID and Event in ONE object)
