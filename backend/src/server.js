@@ -84,7 +84,7 @@ app.use(
   serve({
     client: inngest,
     functions,
-    signingKey: process.env.INNGEST_SIGNING_KEY,
+    signingKey: ENV.INNGEST_SIGNING_KEY,
   })
 );
 
