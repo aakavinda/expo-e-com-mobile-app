@@ -1,5 +1,6 @@
 import express from "express";
 import path from "path";
+import cors from "cors";
 import { fileURLToPath } from "url";
 
 import { clerkMiddleware } from "@clerk/express";
@@ -12,23 +13,19 @@ import { Webhook } from "svix";
 
 const app = express();
 
+app.use(cors({
+  origin: [
+    "http://localhost:5173", // For local testing
+    "https://expo-e-com-mobile-app.vercel.app/" // Your actual Vercel URL
+  ],
+  credentials: true
+}));
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 app.use(express.json());
-app.use(clerkMiddleware());
 
-app.use(
-  "/api/inngest",
-  express.raw({ type: "application/json" }),
-  serve({
-    client: inngest,
-    functions,
-    signingKey: ENV.INNGEST_SIGNING_KEY,
-  })
-  
-);
-console.log("SIGNING KEY:", ENV.INNGEST_SIGNING_KEY);
 
 
 app.post(
@@ -88,6 +85,17 @@ app.post(
   }
 );
 
+app.use(
+  "/api/inngest",
+  express.raw({ type: "application/json" }),
+  serve({
+    client: inngest,
+    functions,
+    signingKey: ENV.INNGEST_SIGNING_KEY,
+  })
+  
+);
+app.use(clerkMiddleware());
 
 // app.use("/api/inngest", serve({ client: inngest, functions }));
 // app.use("/api/inngest", serve({ client: inngest, functions }));
