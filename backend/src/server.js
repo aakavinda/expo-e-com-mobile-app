@@ -82,19 +82,21 @@ app.post(
 app.use(express.json());
 app.use(clerkMiddleware());
 
-console.log("Functions loaded:", functions.length);
-
 app.get("/api/health", (req, res) => {
   res.status(200).json({ status: "OK" });
 });
 
 // Production setup
-if (ENV.NODE_ENV === "production") {
-  app.use(express.static(path.join(__dirname, "../../admin", "dist")));
+// if (ENV.NODE_ENV === "production") {
+//   app.use(express.static(path.join(__dirname, "../../admin", "dist")));
 
-  app.use((req, res) => {
-  res.sendFile(path.join(__dirname, "../../admin", "dist", "index.html"));
-  });
+//   app.use((req, res) => {
+//   res.sendFile(path.join(__dirname, "../../admin", "dist", "index.html"));
+//   });
+// }
+
+if (ENV.NODE_ENV === "production") {
+  console.log("Production mode - no frontend served");
 }
 
 const startServer = async () => {
